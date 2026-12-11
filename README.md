@@ -117,6 +117,14 @@ npm run dev
 
 Open `http://localhost:5173` in your browser. The dashboard reads all analytics dynamically from `outputs/`, `data/processed/`, `logs/`, and `docs/` without requiring a live Oracle connection.
 
+## Deploy on Render
+
+This repository includes a multi-stage [`Dockerfile`](Dockerfile) and [`render.yaml`](render.yaml) Blueprint that builds the React frontend, runs the seed-42 data pipeline during build, and serves both the FastAPI `/api/*` endpoints and the SPA from a single Render Web Service:
+
+1. Push the repository to GitHub (`https://github.com/TusharMis/HCL_Project`).
+2. In the [Render Dashboard](https://dashboard.render.com), choose **New + → Blueprint** (or **New + → Web Service** with **Docker** runtime), connect `TusharMis/HCL_Project`, and click **Apply / Create Web Service**.
+3. Render automatically builds using `Dockerfile`, verifies `/api/health`, and serves the live dashboard at your `*.onrender.com` URL.
+
 ## Load and query Oracle
 
 Run the scripts in this order, as the schema owner (for example `FRAUD_DW`):
