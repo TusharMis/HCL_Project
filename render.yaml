@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fraudsight-analytics
+    name: retailpulse-analytics
     runtime: docker
     plan: free
     autoDeploy: true

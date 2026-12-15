@@ -1,0 +1,54 @@
+{
+  "generated_at_utc": "2026-12-15T11:55:34.918889+00:00",
+  "iqr_sales_upper_fence": 238306.5,
+  "margin_p10_threshold": 10.27,
+  "high_value_outlier_count": 66,
+  "low_margin_alert_count": 60,
+  "total_alert_orders": 126,
+  "kmeans_clusters": 4,
+  "kmeans_silhouette_score": 0.3101,
+  "monthly_trend_slope_inr": -51175.72,
+  "monthly_trend_r2": 0.0515,
+  "monthly_trend_mae": 573933.52,
+  "anova_region_margin": {
+    "f_stat": 0.187,
+    "p_value": 0.905258
+  },
+  "anova_category_sales": {
+    "f_stat": 111.1103,
+    "p_value": 3.778806095299533e-57
+  },
+  "anova_category_margin": {
+    "f_stat": 2.6881,
+    "p_value": 0.045664
+  },
+  "corr_sales_profit": {
+    "r": 0.9137,
+    "p_value": 5.767567302944025e-236
+  },
+  "corr_price_margin": {
+    "r": 0.046,
+    "p_value": 0.260572
+  },
+  "corr_qty_margin": {
+    "r": 0.051,
+    "p_value": 0.212343
+  },
+  "q1_2026_forecast": [
+    {
+      "month": "2026-01 (Est.)",
+      "trend_baseline_sales": 3967526.92,
+      "seasonally_adjusted_sales": 4198833.74
+    },
+    {
+      "month": "2026-02 (Est.)",
+      "trend_baseline_sales": 3916351.21,
+      "seasonally_adjusted_sales": 4601712.67
+    },
+    {
+      "month": "2026-03 (Est.)",
+      "trend_baseline_sales": 3865175.49,
+      "seasonally_adjusted_sales": 5512126.77
+    }
+  ]
+}

@@ -23,53 +23,26 @@ function cleanParams(params = {}) {
 export const api = {
   getHealth: async () => (await client.get('/api/health')).data,
   refreshData: async () => (await client.post('/api/refresh')).data,
-
   getOverview: async (params) =>
     (await client.get('/api/overview', { params: cleanParams(params) })).data,
-
-  getFraudTrends: async (params) =>
-    (await client.get('/api/analytics/fraud-trends', { params: cleanParams(params) })).data,
-
-  getCategoryAnalytics: async (params) =>
-    (await client.get('/api/analytics/category', { params: cleanParams(params) })).data,
-
-  getHourlyAnalytics: async (params) =>
-    (await client.get('/api/analytics/hourly', { params: cleanParams(params) })).data,
-
-  getCityAnalytics: async (params) =>
-    (await client.get('/api/analytics/city', { params: cleanParams(params) })).data,
-
-  getTimePatterns: async (params) =>
-    (await client.get('/api/analytics/time-patterns', { params: cleanParams(params) })).data,
-
-  getRulePerformance: async (rule = 'COMBINED_ENGINE') =>
-    (await client.get('/api/rules/performance', { params: { rule } })).data,
-
-  getTransactions: async (params) =>
-    (await client.get('/api/transactions', { params: cleanParams(params) })).data,
-
-  getTransactionDetail: async (transactionId) =>
-    (await client.get(`/api/transactions/${encodeURIComponent(transactionId)}`)).data,
-
+  getRegionalAnalytics: async (params) =>
+    (await client.get('/api/analytics/regional', { params: cleanParams(params) })).data,
+  getProductAnalytics: async (params) =>
+    (await client.get('/api/analytics/products', { params: cleanParams(params) })).data,
+  getSegmentsForecast: async () =>
+    (await client.get('/api/analytics/segments')).data,
+  getOrders: async (params) =>
+    (await client.get('/api/orders', { params: cleanParams(params) })).data,
   getAlerts: async (params) =>
     (await client.get('/api/alerts', { params: cleanParams(params) })).data,
-
-  getAlertDetail: async (transactionId) =>
-    (await client.get(`/api/alerts/${encodeURIComponent(transactionId)}`)).data,
-
-  getCardTimeline: async (cardId) =>
-    (await client.get(`/api/cards/${encodeURIComponent(cardId)}/timeline`)).data,
-
   getDataQuality: async () =>
     (await client.get('/api/data-quality')).data,
-
   getDocumentedInsights: async () =>
     (await client.get('/api/insights/documented')).data,
-
-  getTransactionExportUrl: (params) => {
+  getOrdersExportUrl: (params) => {
     const cleaned = cleanParams(params);
     const qs = new URLSearchParams(cleaned).toString();
-    return `${API_BASE_URL}/api/export/transactions${qs ? `?${qs}` : ''}`;
+    return `${API_BASE_URL}/api/export/orders${qs ? `?${qs}` : ''}`;
   },
 };
 
@@ -80,5 +53,5 @@ export function extractApiError(err) {
       : JSON.stringify(err.response.data.detail);
   }
   if (err?.message) return err.message;
-  return 'Unexpected error connecting to FraudSight API.';
+  return 'Unexpected error connecting to RetailPulse API.';
 }

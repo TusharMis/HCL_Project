@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 data/raw/*.csv
+!data/raw/retail_sales_raw.csv
 data/processed/*.csv
 logs/*.txt
 logs/*.json

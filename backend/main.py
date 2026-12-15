@@ -1,4 +1,4 @@
-"""FraudSight FastAPI application entry point."""
+"""RetailPulse FastAPI application entry point."""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import CORS_ORIGINS, ROOT_DIR
-from backend.routers import alerts, analytics, health, overview, quality, rules, transactions
+from backend.routers import alerts, analytics, health, orders, overview, quality
 from backend.services.data_store import store
 
 FRONTEND_DIST_DIR = (ROOT_DIR / "frontend" / "dist").resolve()
@@ -22,9 +22,9 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="FraudSight Transaction Intelligence API",
-    description="Offline credit card transaction & fraud pattern analytics API backed by project CSV outputs.",
-    version="1.0.0",
+    title="RetailPulse FY 2025 Sales & Profit Analytics API",
+    description="End-to-end retail commercial analytics API backed by Star Schema & ML pipeline outputs.",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
@@ -39,8 +39,7 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(overview.router)
 app.include_router(analytics.router)
-app.include_router(rules.router)
-app.include_router(transactions.router)
+app.include_router(orders.router)
 app.include_router(alerts.router)
 app.include_router(quality.router)
 
@@ -55,7 +54,7 @@ def root():
     if index_file.is_file():
         return FileResponse(index_file)
     return {
-        "service": "FraudSight API",
+        "service": "RetailPulse Analytics API",
         "docs": "/docs",
         "health": "/api/health",
     }

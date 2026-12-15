@@ -1,1 +1,1 @@
-"""Backend API routers."""
+"""RetailPulse API routers package."""

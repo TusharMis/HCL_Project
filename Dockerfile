@@ -4,11 +4,10 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
-# Empty base URL so production UI calls same-origin /api/* served by FastAPI
 ENV VITE_API_BASE_URL=
 RUN npm run build
 
-# Stage 2: Python runtime + generated dataset + FastAPI serving API & SPA
+# Stage 2: Python runtime + dataset + Star Schema & Analytics pipeline + FastAPI
 FROM python:3.12-slim
 WORKDIR /app
 
@@ -18,14 +17,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
+COPY data/raw/retail_sales_raw.csv ./data/raw/retail_sales_raw.csv
 COPY src/ ./src/
 COPY docs/ ./docs/
 COPY backend/ ./backend/
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
-# Generate deterministic synthetic dataset, star schema, and rule evaluation CSVs
-RUN python src/01_data_generator_and_cleaning.py --seed 42 && \
-    python src/02_fraud_rules_and_evaluation.py
+RUN python src/01_etl_and_star_schema.py && \
+    python src/02_analytics_and_modeling.py
 
 EXPOSE 8000
 
